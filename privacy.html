@@ -25,18 +25,20 @@
     <h1>Privacy Policy</h1>
     <p class="meta"><strong>App:</strong> WakeMission (<code>com.wakemission.app</code>)<br />
     <strong>Developer:</strong> Mohd Shaquib Khan<br />
-    <strong>Effective Date:</strong> December 23, 2026</p>
+    <strong>Effective Date:</strong> December 24, 2026</p>
 
     <p>This Privacy Policy explains how <strong>WakeMission</strong> handles information on your Android device.</p>
 
     <h2>1. Local-First Alarm Data</h2>
-    <p>Your alarms, recurrence schedules, mission configurations, and alarm logs are stored locally on your device using SQLite. QR and barcode mission targets are stored locally as SHA-256 hashes, not raw images or personal photos.</p>
+    <p>Your alarms, recurrence schedules, mission configurations, check-in phone numbers, and alarm logs are stored locally on your device using SQLite. QR and barcode mission targets are stored locally as SHA-256 hashes, not raw images or personal photos.</p>
 
-    <h2>2. Permissions Used</h2>
+    <h2>2. Permissions &amp; System Intents Used</h2>
     <ul>
       <li><strong>Exact Alarms / Full-Screen Intent / Wake Lock / Foreground Service:</strong> Used solely to ring scheduled alarms reliably on time, including when the phone is locked or offline.</li>
       <li><strong>Notifications:</strong> Used to display active alarm controls and alerts.</li>
       <li><strong>Camera (optional):</strong> Used strictly on-device when you choose a QR/barcode wake-up mission. Camera frames are not uploaded or stored.</li>
+      <li><strong>Voice Input (optional, via Android system speech sheet):</strong> When you choose the Speak Wake-Up Word mission, WakeMission launches Android's built-in speech recognizer. The app does not record, store, or transmit audio files.</li>
+      <li><strong>Phone Dialer (optional, via system dial intent):</strong> When you choose Morning Check-In Call, WakeMission opens your device's dialer pre-filled with the number you entered locally. It does not read your contacts or place calls automatically.</li>
       <li><strong>Internet:</strong> Used to load optional advertisements and consent forms.</li>
     </ul>
 
