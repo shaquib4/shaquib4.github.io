@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Bug Desk | Free tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152339;font:16px/1.5 system-ui;--a:#304bda}main{margin:auto;width:min(1080px,91%);padding:38px 0}nav{display:flex;justify-content:space-between;border-bottom:1px solid #cdd6df;padding-bottom:18px}a,b{color:var(--a)}h1{font-size:clamp(37px,5vw,66px);line-height:1.05;letter-spacing:-.055em;margin:48px 0 14px}p{color:#46566c}section{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:start;margin-top:34px}article,aside{padding:clamp(18px,3vw,34px);border-radius:18px;background:white;box-shadow:0 12px 38px #1523390c}aside{background:#132339;color:white}label{display:block;font-size:14px;font-weight:650;margin-bottom:17px}textarea,input{font:16px/1.45 system-ui;border:1px solid #bdcad9;border-radius:7px;padding:10px;width:100%;display:block;margin-top:5px;resize:vertical}button{border:0;background:var(--a);color:white;border-radius:7px;padding:12px 17px;cursor:pointer;font:600 15px system-ui;margin:4px 5px 4px 0}aside button{background:white;color:#132339}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;user-select:all}h2{margin:0 0 20px;font-size:22px}small{display:block;margin-top:10px} @media(max-width:740px){section{grid-template-columns:1fr}}
+</style>
+<main><nav><b>One Bug Desk</b><a href="../job-cost-desk/">Job Cost Desk</a></nav>
+<h1>Build a clear bug report</h1>
+<p>Use any language or framework. Remove secrets, personal data and private code before sharing. All calculations stay in your browser.</p>
+<section><article><label>Language or framework<textarea rows="1" maxlength="2400"></textarea></label>
+<label>Issue title<textarea rows="1" maxlength="2400"></textarea></label>
+<label>Environment and version<textarea rows="1" maxlength="2400"></textarea></label>
+<label>Steps to reproduce, one per line<textarea rows="3" maxlength="2400"></textarea></label>
+<label>Expected behavior<textarea rows="3" maxlength="2400"></textarea></label>
+<label>Actual behavior<textarea rows="3" maxlength="2400"></textarea></label>
+<button id="sample">Load example</button><button id="clear">Clear</button></article>
+<aside><h2>Markdown preview</h2><pre id="out" aria-live="polite"></pre><button id="download">Save Markdown</button><button id="copy">Copy</button><small id="status" role="status"></small></aside></section></main>
+<script>
+const el=id=>document.getElementById(id), fields=[...document.querySelectorAll('input,textarea')],out=el('out')
+function render(){
+ el('status').textContent=''
+ const [stack,title,env,steps,want,got]=fields.map(f=>f.value.trim())
+ out.textContent=['# ['+(stack||'Stack')+'] '+(title||'Issue'),'## Environment\n'+env,'## Reproduction\n'+steps.split('\n').filter(s=>s.trim()).map((s,i)=>(i+1)+'. '+s.trim()).join('\n'),'## Expected\n'+want,'## Actual\n'+got,'## Regression test\n- [ ] Repeat on the patched build and verify the expected behavior.'].join('\n\n')
+}
+function fill(a){fields.forEach((f,i)=>f.value=a[i]??'');render()}
+fields.forEach(f=>f.oninput=render)
+el('sample').onclick=()=>fill(["Python","Desktop app closes on startup","Python 3.12, Windows 11","Open the app\\nSelect a saved project","Project opens","App exits without a message"])
+el('clear').onclick=()=>fill([])
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);el('status').textContent='Copied'}catch{el('status').textContent='Select the preview text and copy manually.'}}
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/plain'}));a.download='one-bug-desk.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('sample').onclick()
+</script></html>
