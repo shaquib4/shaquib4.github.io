@@ -24,7 +24,7 @@ function render(){
 }
 function fill(a){fields.forEach((f,i)=>f.value=a[i]??'');render()}
 fields.forEach(f=>f.oninput=render)
-el('sample').onclick=()=>fill(["Python","Desktop app closes on startup","Python 3.12, Windows 11","Open the app\\nSelect a saved project","Project opens","App exits without a message"])
+el('sample').onclick=()=>fill(["Python","Desktop app closes on startup","Python 3.12, Windows 11","Open the app\nSelect a saved project","Project opens","App exits without a message"])
 el('clear').onclick=()=>fill([])
 el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);el('status').textContent='Copied'}catch{el('status').textContent='Select the preview text and copy manually.'}}
 el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/plain'}));a.download='one-bug-desk.md';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
