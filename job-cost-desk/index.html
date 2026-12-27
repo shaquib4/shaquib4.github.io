@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Job Cost Desk | Free tools</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fa;color:#152339;font:16px/1.5 system-ui;--a:#036556}main{margin:auto;width:min(1080px,91%);padding:38px 0}nav{display:flex;justify-content:space-between;border-bottom:1px solid #cdd6df;padding-bottom:18px}a,b{color:var(--a)}h1{font-size:clamp(37px,5vw,66px);line-height:1.05;letter-spacing:-.055em;margin:48px 0 14px}p{color:#46566c}section{display:grid;gap:24px;grid-template-columns:1fr 1fr;align-items:start;margin-top:34px}article,aside{padding:clamp(18px,3vw,34px);border-radius:18px;background:white;box-shadow:0 12px 38px #1523390c}aside{background:#132339;color:white}label{display:block;font-size:14px;font-weight:650;margin-bottom:17px}textarea,input{font:16px/1.45 system-ui;border:1px solid #bdcad9;border-radius:7px;padding:10px;width:100%;display:block;margin-top:5px;resize:vertical}button{border:0;background:var(--a);color:white;border-radius:7px;padding:12px 17px;cursor:pointer;font:600 15px system-ui;margin:4px 5px 4px 0}aside button{background:white;color:#132339}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.65 monospace;user-select:all}h2{margin:0 0 20px;font-size:22px}small{display:block;margin-top:10px} @media(max-width:740px){section{grid-template-columns:1fr}}
+</style>
+<main><nav><b>Job Cost Desk</b><a href="../one-bug-desk/">One Bug Desk</a></nav>
+<h1>Will this job finish on budget?</h1>
+<p>Enter amounts in USD. Count each cost once. Include only approved changes to revenue. All calculations stay in your browser.</p>
+<section><article><label>Original contract<input type=number step=".01" min=0 required></label>
+<label>Approved changes<input type=number step=".01"  required></label>
+<label>Planned cost budget<input type=number step=".01" min=0 required></label>
+<label>Costs already paid<input type=number step=".01" min=0 required></label>
+<label>Unpaid commitments<input type=number step=".01" min=0 required></label>
+<label>Remaining work excluding commitments<input type=number step=".01" min=0 required></label>
+<button id="sample">Load example</button><button id="clear">Clear</button></article>
+<aside><h2>Job forecast · USD</h2><pre id="out" aria-live="polite"></pre><button id="download">Save forecast</button><button id="copy">Copy</button><small id="status" role="status"></small></aside></section></main>
+<script>
+const el=id=>document.getElementById(id), fields=[...document.querySelectorAll('input,textarea')],out=el('out')
+function render(){
+ el('status').textContent=''
+ if(fields.some(f=>!f.validity.valid||!Number.isSafeInteger(Math.round(f.valueAsNumber*100)))){out.textContent='Enter all six amounts. Only approved changes can be negative.';return}
+ const [base,changes,budget,paid,due,work]=fields.map(f=>Math.round(f.valueAsNumber*100))
+ const revenue=base+changes,cost=paid+due+work,profit=revenue-cost
+ const usd=n=>(n/100).toLocaleString('en-US',{style:'currency',currency:'USD'})
+ out.textContent=['Revised contract   '+usd(revenue),'Still to pay       '+usd(due+work),'Estimated cost     '+usd(cost),'Budget variance    '+usd(Math.abs(budget-cost))+(cost>budget?' over':cost<budget?' under':' on budget'),'Gross profit       '+usd(profit),'Gross margin       '+(revenue>0?(100*profit/revenue).toFixed(1)+'%':'N/A')].join('\n\n')
+}
+function fill(a){fields.forEach((f,i)=>f.value=a[i]??'');render()}
+fields.forEach(f=>f.oninput=render)
+el('sample').onclick=()=>fill([50000,2000,42000,23000,8000,13000])
+el('clear').onclick=()=>fill([])
+el('copy').onclick=async()=>{try{await navigator.clipboard.writeText(out.textContent);el('status').textContent='Copied'}catch{el('status').textContent='Select the preview text and copy manually.'}}
+el('download').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([out.textContent],{type:'text/plain'}));a.download='job-cost-desk.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+el('sample').onclick()
+</script></html>
